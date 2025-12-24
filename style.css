@@ -1,0 +1,169 @@
+/* --- RESET & FONTS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+}
+
+/* --- DYNAMIC BACKGROUNDS --- */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background 1.5s ease;
+    color: var(--text-color);
+}
+
+/* Default / Neutral */
+body.default { background: linear-gradient(135deg, #718096, #2d3748); }
+/* Hot (> 25°C) */
+body.hot { background: linear-gradient(135deg, #f6d365, #fda085); }
+/* Warm (15°C - 25°C) */
+body.warm { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+/* Cool (5°C - 15°C) */
+body.cool { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+/* Cold (< 5°C) - Triggers Snow */
+body.cold { background: linear-gradient(135deg, #e0c3fc, #8ec5fc); }
+/* Rain */
+body.rainy { background: linear-gradient(135deg, #373B44, #4286f4); }
+
+
+/* --- APP CONTAINER --- */
+.app-container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- SEARCH BOX --- */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    margin: 0 10px;
+}
+.search-box input::placeholder { color: rgba(255,255,255,0.7); }
+.search-box button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+.search-box button:hover { transform: scale(1.1); }
+
+/* --- GLASS WEATHER CARD --- */
+.weather-card {
+    background: var(--glass-bg);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.card-header { font-size: 14px; opacity: 0.8; margin-bottom: 20px; }
+.weather-icon i { font-size: 80px; margin-bottom: 10px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+.temp { font-size: 60px; font-weight: 600; }
+.city { font-size: 24px; font-weight: 400; margin-bottom: 5px; }
+.condition { font-size: 16px; font-style: italic; margin-bottom: 25px; text-transform: capitalize; }
+
+.details { display: flex; justify-content: space-between; padding: 0 20px; }
+.col { display: flex; align-items: center; text-align: left; gap: 10px; }
+.col i { font-size: 24px; }
+
+/* --- WEATHER ANIMATIONS (Advanced CSS) --- */
+
+/* Snow particles */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(105vh); }
+}
+
+/* Rain particles */
+.rain-drop {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 15px;
+    background: rgba(255,255,255,0.6);
+    animation: rainFall 1s linear infinite;
+}
+
+@keyframes rainFall {
+    to { transform: translateY(105vh); }
+}
+
+/* --- FOOTER --- */
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.1); /* Very subtle dark overlay for readability */
+    backdrop-filter: blur(5px);      /* Slight blur behind the text */
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 5; /* Behind the particles but above the background */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 1px; /* Premium spacing look */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Mobile Adjustment: Ensure it doesn't overlap weather card on small screens */
+@media (max-height: 600px) {
+    footer {
+        position: relative; /* Flows naturally on very short screens */
+        margin-top: 20px;
+    }
+}
